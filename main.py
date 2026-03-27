@@ -58,13 +58,19 @@ def load_memory():
             reader = csv.reader(f)
             next(reader,None)
             for row in reader:
-                if len(row)>=3:
-                    inp=row[0]
-                    resp=row[1]
-                    w=float(row[2])
-                    memory[inp]=resp
-                    weights[inp]=w
-                    vectors[inp]=text_to_vector(inp)
+                if len(row) >= 2:
+                    inp = row[0]
+                    resp = row[1]
+
+                    # FIX: safe weight handling
+                    try:
+                        w = float(row[2]) if len(row) >= 3 else 1.0
+                    except:
+                        w = 1.0
+
+                    memory[inp] = resp
+                    weights[inp] = w
+                    vectors[inp] = text_to_vector(inp)
 
 def save_memory():
     with open(file_path,"w",newline="") as f:
